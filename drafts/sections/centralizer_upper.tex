@@ -1,0 +1,118 @@
+\section{The scale of the failure}
+\label{ex:centralupper}
+
+How far from sufficient can $k$ be? In the square
+construction there are only two special results of a
+combination. Increase their number. Each result may
+be required to pick out a different direction in a
+single joint trial. We will obtain the following bounds,
+with natural logarithms.
+
+\begin{theorem}[Uniform centralizer degree]
+\label{ex:degree}
+For large $k$,
+\[
+ k\log k-k\log\log k-O(k)
+        \ \le\ \log c(k)\ \le\ k\log k .
+ \tag{C7}\label{ex:degreebounds}
+\]
+In particular $\log c(k)/(k\log k)\to1$.
+The lower estimate holds even for centralizers of
+families consisting entirely of unary maps.
+\end{theorem}
+
+Thus the square is a small instance of a much more
+general phenomenon. Even the leading coefficient in
+the logarithm can be reached while the original
+instructions have just one input each. We first give
+the upper estimate to see what has to be used up.
+
+\subsection{An announced bound}
+
+Burris and Willard \cite[p.~429]{ex:bw} state the
+bound $k^k$ without proof. See also
+\cite[p.~2]{ex:behrisch}. Here is a proof for $k\ge4$,
+including a smaller bound when the image of a
+combination is small. It explains why the kernel
+and the resulting operation on the image present
+different problems.
+
+\begin{proposition}[A failure of least arity]
+\label{ex:smallfail}
+Let a clone $F$ on $k\ge2$ elements contain some
+operation failing to commute with $g$. If $h$ has
+least arity $s$ among these failures and $d$ values
+in its image, then
+\[
+              s\le\max\{2k^3-2k^2+k,\ k^d\}.
+ \tag{C8}\label{ex:minorbound}
+\]
+If $g$ has arity $r$, one has also $s\le k^r$.
+\end{proposition}
+\begin{proof}
+Any matrix for $h,g$ with a repeated row satisfies
+\eqref{ex:commutesquare}. Identify the two arguments
+of $h$, obtaining a member of $F$ of lower arity.
+This proves the bound in terms of $r$.
+
+Suppose $s>2k^3-2k^2+k$. We claim that the kernel
+of $h$ on $K^s$ respects the coordinatewise action
+of $g$. Change just one column of an input matrix
+from $x$ to $y$ with $h(x)=h(y)$. Write $u,v$ for
+the two columns of row results. To see that
+$h(u)=h(v)$, group positions by $(x_i,y_i)$. Within
+each group take a bipartite graph on two copies of $K$
+with edges $(u_i,v_i)$, retaining the positions of a
+spanning forest. For an unequal pair of inputs there
+are at most $2k-1$ retained positions. For an equal
+pair only matching edges are present, at most $k$.
+The total is at most $k(k-1)(2k-1)+k^2<s$.
+
+For each $i$ choose a path from its left to its right
+output using retained edges in its group. These paths
+have odd lengths. Equalize the lengths with backtracks.
+At step one, build two matrices of $s$ rows by copying
+the retained rows for the chosen edges, before and
+after the column change. The changed columns are
+still $x,y$. All the other columns agree between the
+two matrices. Both have repeated rows, so after
+applying $h$ their row results have equal value, by
+\eqref{ex:commutesquare} and $h(x)=h(y)$. At the
+next step argue in reverse, and so on. The resulting
+equalities connect $h(u)$ to $h(v)$. This proves the
+claim by one change at a time.
+
+Now replace all columns with the same $h$ value by
+one chosen representative. The two sides of
+\eqref{ex:commutesquare} are unchanged, by the claim
+on one side and by the choice of representatives on
+the other. There are at most $d$ distinct columns.
+If $s>k^d$ we again have a repeated row. This excludes
+a failure and proves the bound.
+\end{proof}
+
+For $k\ge4$ the first term of \eqref{ex:minorbound}
+is at most $k^k$. Consequently $(F_{\le k^k})^*=F^*$
+even without assuming that $F$ is a centralizer clone.
+This proves the upper estimate in Theorem~\ref{ex:degree}.
+For the class of arbitrary term clones, the
+quadratic order for binary tests follows already
+from the repeated-row argument and Snow's square
+\cite[Theorem~3.1]{ex:snowpp}. The last bound in
+the proposition and Theorem~\ref{ex:shortbw} also show that, for a
+proposed binary rule, the worst first failure
+has order $k^2$ even among full centralizer clones. Extra unused carrier points are allowed
+by Lemma~\ref{ex:pointed}.
+
+\subsection{Many roles and the obligation to distinguish them}
+
+For the lower bound we shall use $r$ special outputs
+and $m$ data letters, and obtain first failure at
+$m^r$. It is easy to spend as many states on each role
+as on the data alphabet, or even to spend a state on
+every joint possibility by using the graph as a sort.
+Either would lose the main estimate. We give first
+the logical construction, in which all roles may have
+their own witnesses. We then make most of the witness
+states do many duties. This second step is needed for
+the coefficient one in \eqref{ex:degreebounds}.

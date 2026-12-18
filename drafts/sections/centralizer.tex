@@ -1,0 +1,252 @@
+\section{When must a combination respect a rule?}
+\label{ex:centralizer}
+
+Let several observers carry out the same act. A method
+of combining their observations may give exactly the
+same result before or after the act. Keep all such
+methods. We can turn the question round. What further
+acts are bound to pass through every combination we
+have retained? How many observations must we be able
+to combine at once to settle this question?
+
+\subsection{The conjecture}
+
+All operations here have positive finite arity and act
+on one nonempty finite set $K$. Write $h\perp g$ if
+for every matrix with $s$ rows and $r$ columns, where
+$h$ has arity $s$ and $g$ has arity $r$,
+\[
+ h\big((g((x_{ij})_{j}))_{i}\big)=
+ g\big((h((x_{ij})_{i}))_{j}\big).
+ \tag{C1}\label{ex:commutesquare}
+\]
+Equivalently $h$ preserves the graph of $g$. For a
+family $G$ write $G^*$ for all operations commuting
+with every member of $G$, its \emph{centralizer}.
+This is a clone. It contains the projections and is
+closed under composition, including identification
+of arguments. Symmetry gives $G^{***}=G^*$.
+The centralizer clones are just the fixed points of
+the double centralizer.
+
+On a finite set the double centralizer $G^{**}$ consists
+of the operations whose graphs are definable from the
+graphs of $G$ and equality by finite conjunction and
+existential quantification. This is the classical
+primitive positive correspondence, by the preservation
+theorem of Geiger and Bodnar\v cuk, Kalu\v znin, Kotov
+and Romov \cite{ex:geiger,ex:bodnar}. For the lower
+bounds we need only the easy implication. A preserving
+operation carries lists of witnesses to a witness.
+
+Write $F_{\le b}$ for the part of a clone $F$ of arity
+through $b$. The uniform centralizer degree $c(k)$ is the
+least $b$ for which every centralizer clone on $k$ elements
+satisfies
+\[
+                        F=(F_{\le b})^{**}.
+ \tag{C2}\label{ex:bwquestion}
+\]
+Equivalently $(F_{\le b})^*=F^*$. Apply a star to
+either equality. Burris and Willard
+\cite[p.~429]{ex:bw} conjectured that $k$ suffices
+for $k\ge3$. See Behrisch \cite{ex:behrisch} for the
+formulation and the distinction from Snow's question
+\cite{ex:snowpp} about using just the term operations
+available in a given presentation. Snow's Theorem~3.1 already uses two lists reading the
+two coordinates of a square and gives a binary test
+with first failure at $(k-1)^2$ among terms of his
+algebra. We use this crossed pair of lists below.
+A failure of generation by short terms need not refute
+\eqref{ex:bwquestion}. The following construction works
+with \emph{every} operation of the full centralizer.
+
+\begin{theorem}[A binary test of the conjecture]
+\label{ex:shortbw}
+For every $m\ge2$ there is a family $G$ of unary
+operations on $9m+27$ elements and a binary operation
+$g$ such that, for $F=G^*$,
+\[
+            g\in (F_{\le m^2-1})^*\setminus F^* .
+ \tag{C3}\label{ex:bwfailure}
+\]
+The first possible failure occurs at exactly $m^2$.
+In particular $c(135)\ge144$, contrary to the
+Burris--Willard conjecture.
+\end{theorem}
+
+We give the small construction in full. Its important
+feature is that one can enforce the graph of a proposed
+act \emph{with one row missing}. The hole can be put
+anywhere in a square of data. One combination needs
+the entire square.
+
+\subsection{A convention for several sorts}
+
+Here and below we use the following elementary way of
+writing ordinary finite algebras. Take pointed sets
+$S$, called sorts. Identify their base points in one
+point $o$, leaving all other elements disjoint.
+One may add further points outside all sorts. Include
+the unary retraction $e_S$ onto each sort, taking
+everything else to $o$. For a specified pointed map
+$u:S\to T$ include the total unary map $u e_S$.
+The carrier size before adding extra points is
+\[
+                       1+\sum_S(|S|-1).
+ \tag{C4}\label{ex:pointedsorts}
+\]
+
+\begin{lemma}[Reading and supplying a combination]
+\label{ex:pointed}
+Any combination commuting with this unary family
+restricts on each sort to an operation on that sort.
+These restrictions commute with every specified map.
+Conversely, suppose such operations of one arity have
+been supplied, and on each sort an entry $o$ anywhere
+forces result $o$. Then they extend to a combination
+commuting with the whole family.
+\end{lemma}
+\begin{proof}
+The retraction fixes its sort exactly. This proves the
+first assertion, and evaluating on a single sort proves
+the commutations. Conversely use the given operations on
+lists belonging to one sort, with value $o$ everywhere
+else. The choices agree on the constant base list.
+Retraction of a list outside the sort introduces a
+base entry, and no result from a different sort can
+retract to a nonbase point of this one. Thus all
+retractions commute. The remaining commutations follow
+on applying the given equations after retraction.
+\end{proof}
+
+A pointed relation on several sorts can be imposed by
+using its tuples as a new sort, with the base tuple and
+all the projection maps. Every combination then preserves
+the relation. Conversely, preservation supplies the
+combination on this sort by coordinates, with the same
+absorption of a base entry. We shall use both directions.
+A relation can also be large and have a much smaller
+description by witnesses.
+
+\subsection{The square with one missing row}
+
+Write
+\[
+ D=\mathbb Z/m,\qquad X=D\amalg\{\alpha,\beta,o\},
+                   \qquad T=\{o,1_T\}.
+\]
+Here only $X,T$ are pointed sorts. The data alphabet
+$D$ lies in $X$. In particular $0_D\ne o$. Specify
+on $X$ the cyclic shift of $D$, fixing the other three
+points. The test $g$ on the whole carrier has value
+$1_T$ just on $(\alpha,\beta)$ and value $o$ everywhere
+else. It factors through $e_X$ in both arguments.
+
+Require the relation
+\[
+ R=\{(x,y,g(x,y)):x,y\in X\}
+              \setminus\{(0_D,0_D,o)\}.
+ \tag{C5}\label{ex:onerow}
+\]
+The following economy is essential. Using all of $R$
+as a sort would already spend the square we hope to
+save. Introduce instead a sort $W$ of six choices,
+each describing a box $B_1(w)\times B_2(w)\times
+\{t(w)\}$.
+\begin{itemize}
+\item The base choice has the singleton box $(o,o,o)$.
+A second choice has the singleton box
+$(\alpha,\beta,1_T)$.
+\item The other four choices are $(i,j)\in\{1,2\}^2$
+and have $t=o$. Begin with $X\times X$. In factor
+$i$ exclude its distinguished letter, $\alpha$ for
+the first, $\beta$ for the second. In factor $j$
+exclude $0_D$. These exclusions may be in the same
+factor.
+\end{itemize}
+The union is precisely $R$. Specify $t:W\to T$, and
+use two incidence sorts, with both projections,
+\[
+                 E_\ell=\{(w,x):x\in B_\ell(w)\},
+                       \qquad \ell=1,2.
+\]
+In particular an operation commuting with these maps
+preserves $R$, since we can choose a witness $w$ at
+each input and combine the witnesses. Each incidence
+sort has size $4|X|-4+2=4m+10$. Formula
+\eqref{ex:pointedsorts} gives
+\[
+              1+(m+2)+1+5+2(4m+9)=9m+27.
+\]
+This finishes the specification of $G$.
+
+\begin{proof}[Proof of Theorem~\ref{ex:shortbw}]
+Let $h\in F$ have arity $s<m^2$. It preserves $R$
+on the indicated sorts. By shifting the first and
+second arguments independently, it preserves the
+analogous relation with \emph{any} one pair of $D^2$
+omitted. Indeed the shifts commute with $h_X$ and
+fix the two distinguished letters. Any $s$ rows in
+the graph on $X$ miss some data pair. The result of
+combining those rows is therefore still in the graph.
+This is \eqref{ex:commutesquare} on $X$, hence on
+the carrier by the retraction.
+
+For the converse index $m^2$ inputs by $(a,b)\in D^2$.
+On $T$ take the constant $o$. For $v:D^2\to X$ put
+\[
+ h_X(v)=
+ \begin{cases}
+ \alpha & v(a,b)=a+d\ \text{for all }a,b
+                                  \text{ and some }d\in D,\\
+ \beta  & v(a,b)=b+d\ \text{for all }a,b
+                                  \text{ and some }d\in D,\\
+ o      & \text{otherwise}.
+ \end{cases}
+ \tag{C6}\label{ex:activesquare}
+\]
+The two tests are disjoint. This operation commutes
+with the shift and absorbs $o$.
+
+To supply $h_W$, take any list of boxes and let
+$P_\ell$ be the set of all $h_X$ outputs obtained by
+choosing independently in factor $\ell$ of every box.
+We cannot have both $\alpha\in P_1$ and $\beta\in P_2$.
+Otherwise the two lists realizing them could be chosen
+together. At $(-d_1,-d_2)$ both entries would be $0_D$,
+impossible in any box. Also neither $P_\ell$ contains
+a data letter. Thus one of the four ordinary boxes
+contains $P_1\times P_2\times\{o\}$. Choose the first
+in a fixed order, except that if any box was the base
+choice, return the base choice. Then both sets are
+$\{o\}$, as required. This commutes with $t$ and
+preserves both incidences, so coordinatewise combination
+on $E_1,E_2$ supplies every remaining map. The base
+entry is absorbing on each sort. Lemma~\ref{ex:pointed}
+gives $h\in F$.
+
+But on the rows $(a,b)$ the two columns combine to
+$\alpha,\beta$, while the $g$ column combines to $o$.
+This is a failure of \eqref{ex:commutesquare}, as claimed.
+\end{proof}
+
+The act that requires the square is available in the
+centralizer of a unary system. Even if \emph{all}
+shorter acts consistent with the given system were
+declared available, this one could not be recovered
+from them by primitive positive definitions. Otherwise
+the test $g$ would preserve its graph as well.
+
+\paragraph{Formal check.}
+For $m=12$ Lean verifies
+\texttt{MissingRow.counterexample} on \texttt{Fin 135}.
+The statement includes membership in the full
+centralizer, failure of commutation on 144 inputs,
+success on every smaller positive arity and strict
+failure of double-centralizer generation through 135.
+The code lists all powers of the cyclic shift, which
+give the same centralizer as the shift itself.
+The file \texttt{lean/Centralizer.lean} contains
+the final statement. The proof uses the standard
+library of Lean 4.19.0. It covers this finite example.

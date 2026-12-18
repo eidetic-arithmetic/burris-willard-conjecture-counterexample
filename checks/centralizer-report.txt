@@ -1,0 +1,9 @@
+Square: all 1296 box lists lift.
+Square m 2 | pointed sizes [5, 2, 6, 18, 18] | k 45 | trial 4
+Square m 12 | pointed sizes [15, 2, 6, 58, 58] | k 135 | trial 144
+Grid 2 x 2 | places 4 | q pairs 256 | ordinary flags 177
+Grid 3 x 2 | places 8 | q pairs 131072 | ordinary flags 20193
+Grid 2 x 3 | places 9 | q pairs 262144 | ordinary flags 39877
+Two copies: 128 extensions | 96 with illegal mixed outputs
+Address test 231 leaves | 461 nodes | 225 different names
+Address test 32769 leaves | 65537 nodes | 2714 different names
