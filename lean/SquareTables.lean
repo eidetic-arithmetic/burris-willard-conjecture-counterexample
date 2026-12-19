@@ -1,9 +1,6 @@
--- [WITNESS-CHECK] [FIDELITY-FINITE-SHADOW] Lean 4.19.0 with Std. See README.md for scope.
 /-
   The square with one missing row, for m = 12.
-  Lean 4.19.0, standard library only.
-  Run    python3 verify.py
-  No decision procedure depending on compiled-code trust is used.
+  Finite table identities use kernel reduction.
 -/
 import Std
 
@@ -29,7 +26,7 @@ def test (x y : X) : T := if x = 1 ∧ y = 2 then 1 else 0
 def neg (d : D) : D := 0 - d
 
 def shift (d : D) (x : X) : X :=
-  if x.val < 3 then x else dat (Fin.ofNat' 12 ((x.val - 3) + d.val))
+  if x.val < 3 then x else dat (Fin.ofNat 12 ((x.val - 3) + d.val))
 
 theorem shift_test (d e : D) (x y : X) :
     test (shift d x) (shift e y) = test x y := by
@@ -74,7 +71,7 @@ theorem pick_ok : ∀ x y, ¬ (x = dat 0 ∧ y = dat 0) →
 /- Explicit coordinates on the 58 incidences. The right incidence has
    the same indexing with the sides exchanged. -/
 def turnW (b : Bool) (w : W) : W :=
-  if b && w.val ≥ 2 then Fin.ofNat' 6 (7 - w.val) else w
+  if b && w.val ≥ 2 then Fin.ofNat 6 (7 - w.val) else w
 
 def turnX (b : Bool) (x : X) : X :=
   if b then if x = 1 then 2 else if x = 2 then 1 else x else x
@@ -85,7 +82,7 @@ def box (b : Bool) (e : E) : W :=
     else if e.val < 43 then 4 else 5)
 
 def value (b : Bool) (e : E) : X :=
-  turnX b (Fin.ofNat' 15 (
+  turnX b (Fin.ofNat 15 (
     let a := e.val
     if a < 1 then 0 else if a < 2 then 1
     else if a < 15 then (if a = 2 then 0 else if a = 3 then 2 else a)
@@ -94,7 +91,7 @@ def value (b : Bool) (e : E) : X :=
     else a-43))
 
 def edge (b : Bool) (w : W) (x : X) : E :=
-  Fin.ofNat' 58 (
+  Fin.ofNat 58 (
     let i := (turnW b w).val
     let u := (turnX b x).val
     if i < 2 then i else if i = 2 then (if u = 0 then 2 else if u = 2 then 3 else u)
@@ -116,7 +113,7 @@ inductive Place where
 
 open Place
 
-def lastIdx : Place → Nat
+abbrev lastIdx : Place → Nat
   | data => 14
   | answer => 1
   | boxes => 5
@@ -132,10 +129,10 @@ def start : Place → Nat
 abbrev El (s : Place) := Fin (lastIdx s + 1)
 
 def put (s : Place) (z : El s) : K :=
-  if z.val = 0 then 0 else Fin.ofNat' 135 (z.val + start s)
+  if z.val = 0 then 0 else Fin.ofNat 135 (z.val + start s)
 
 def read (s : Place) (z : K) : El s :=
-  if z.val - start s ≤ lastIdx s then Fin.ofNat' _ (z.val - start s) else 0
+  if z.val - start s ≤ lastIdx s then Fin.ofNat _ (z.val - start s) else 0
 
 @[simp] theorem read_put (s : Place) : ∀ z, read s (put s z) = z := by
   cases s with

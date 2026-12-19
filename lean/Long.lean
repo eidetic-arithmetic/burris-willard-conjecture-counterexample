@@ -1,4 +1,3 @@
--- [WITNESS-CHECK] [FIDELITY-FINITE-SHADOW] Lean 4.19.0 with Std. See README.md for scope.
 import Short
 
 /- A combination of 144 inputs which commutes with every specified
@@ -49,7 +48,7 @@ theorem hx_absorb (x : I → X) (j : I) (e : x j = 0) : hx x = 0 := by
   have no : ∀ f, ¬ Active f x := by
     rintro f ⟨d, hd⟩
     exact nonzero _ (e.symm.trans (hd j))
-  simp only [hx, if_neg (no row), if_neg (no col)]
+  simp only [hx, ite_eq_right (no row), ite_eq_right (no col)]
 
 theorem hx_left (x : I → X) (e : hx x = 1) : Active row x := by
   unfold hx at e
@@ -85,7 +84,7 @@ theorem hw_top (w : I → W) : top (hw w) = 0 := by
   split <;> rfl
 
 theorem hw_absorb (w : I → W) (j : I) (e : w j = 0) : hw w = 0 := by
-  exact if_pos ⟨j,e⟩
+  exact ite_eq_left ⟨j,e⟩
 
 theorem respects_entry (b : Bool) (w : I → W) (x : I → X)
     (ok : ∀ j, entry b (w j) (x j)) : entry b (hw w) (hx x) := by
@@ -220,7 +219,7 @@ theorem rows_active (f : I → D) : Active f (fun i => dat (f i)) := by
   refine ⟨0, fun i => ?_⟩
   rw [zero]
 
-theorem hx_row : hx (fun i => dat (row i)) = 1 := if_pos (rows_active row)
+theorem hx_row : hx (fun i => dat (row i)) = 1 := ite_eq_left (rows_active row)
 
 theorem hx_col : hx (fun i => dat (col i)) = 2 := by
   have nope : ¬ Active row (fun i => dat (col i)) := by
@@ -229,7 +228,7 @@ theorem hx_col : hx (fun i => dat (col i)) = 2 := by
     have b := hd (cell 0 1)
     simp only [row_cell, col_cell] at a b
     exact (by decide : dat 0 ≠ dat 1) (a.trans b.symm)
-  simp only [hx, if_neg nope, if_pos (rows_active col)]
+  simp only [hx, ite_eq_right nope, ite_eq_left (rows_active col)]
 
 theorem H_fails : ¬ Pass H := by
   intro h

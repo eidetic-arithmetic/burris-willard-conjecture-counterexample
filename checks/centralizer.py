@@ -5,6 +5,8 @@ attempted. The independent finite tests concern the witness structures.
 """
 from itertools import product
 
+if not __debug__:
+    raise SystemExit("Run the checks with Python optimizations disabled.")
 
 
 def square(m):

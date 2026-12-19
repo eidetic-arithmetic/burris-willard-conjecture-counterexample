@@ -1,0 +1,568 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs,microtype,xcolor}
+\definecolor{ink}{HTML}{194E63}
+\usepackage[colorlinks=true,allcolors=ink]{hyperref}
+\hypersetup{pdftitle={A counterexample to the Burris-Willard conjecture},pdfauthor={Jason Gray}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\cen}{c}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\sg}{\diamond}
+\newcommand{\laa}{\mathsf L}
+\newcommand{\raa}{\mathsf R}
+\newcommand{\miss}{\mathcal R}
+\newtheorem{theorem}{Theorem}
+\renewcommand{\thetheorem}{\Alph{theorem}}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}[lemma]{Proposition}
+\setlength{\emergencystretch}{1.35em}
+\raggedbottom
+\title{\vspace{-1.4em}A counterexample to the Burris--Willard conjecture}
+\author{Jason Gray\thanks{Assisted by OpenAI Astra and Anthropic Claude.}}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-1.7em}
+\begin{abstract}
+Two distinct primitive positive clones on 33 points agree through arity 35.
+One is the full centralizer of 17 unary operations. A binary operation
+commutes with every member of this centralizer of arity less than 36
+and fails at 36. We give examples on every set of size at least 33 and
+prove that the logarithm of the uniform centralizer degree on $k$ points
+is asymptotic to $k\log k$.
+\end{abstract}
+
+\section{First failure of commutation}
+All operations have positive finite arity on one finite nonempty set $K$.
+For $h$ of arity $s$ and $g$ of arity $r$, write $h\perp g$ if, on every
+$s$-by-$r$ matrix $a$ over $K$,
+\begin{equation}\label{matrix}
+ h\bigl((g((a_{ij})_j))_i\bigr)=g\bigl((h((a_{ij})_i))_j\bigr).
+\end{equation}
+This symmetric condition says that $h$ preserves the graph of $g$.
+Write $G^*$ for all operations commuting with a family $G$ and
+$F_{\le b}$ for the part of $F$ of arity at most $b$.
+The centralizer $G^*$ is a clone, since projections and substitutions
+preserve the commutations. Symmetry gives $G^{***}=G^*$.
+
+A primitive positive (pp) definition uses equality, operation graphs,
+finite conjunction, and existential quantification. A pp clone contains
+every operation so definable from its members. On finite sets pp closure
+is double centralization \cite[Proposition 3]{bw}, \cite[pp.~1--2]{beh}.
+Indeed pp definitions preserve commutation by combining witnesses.
+Conversely adjoining any $u\in S^{**}$ leaves $S^*$ unchanged, so the
+two generating families have the same pp closure by that proposition.
+Thus the uniform centralizer degree $\cen(k)$ is the least $b$ with
+$F=(F_{\le b})^{**}$ for every $F=G^*$ on $k$ points. Equivalently
+$(F_{\le b})^*=F^*$, by applying a star. Burris and Willard
+\cite[p.~429]{bw} conjectured $\cen(k)\le k$ for $k\ge3$.
+
+\begin{theorem}\label{finite}
+Let $m,n\ge2$ and $k\ge 2(m+n)+9$. On $k$ points there are a family $G$
+of unary maps and a binary $g$ such that the least arity of $h\in G^*$
+with $h\not\perp g$ is $mn$. In particular $\cen(33)\ge36$.
+\end{theorem}
+
+With $F=G^*$, the smaller clone $(G\cup\{g\})^*$ agrees with $F$
+through arity $mn-1$. A failing $h$ cannot have a pp definition from that
+part of $F$, since $g$ preserves all the available graphs. This direction
+alone proves the counterexample.
+
+The construction spends $2m+5$ points on the left and $2n+5$ on the
+right, with one point in common. For $m=n=6$ it uses $17+17-1=33$
+points. The $36$ possible pairs of data letters are the obstruction.
+A shorter matrix always misses a pair, and every missing pair can be
+moved to the same designated hole. The full grid leaves no such choice.
+
+\newpage
+\section{A square or rectangle with one pair missing}
+Snow \cite[Theorem 3.1]{snow}, extending an example of McKenzie, uses
+the two coordinate lists of a square to separate a binary operation from
+the short \emph{term} operations of an algebra. The distinction between
+term operations and a full centralizer is essential \cite{beh}. We use
+the coordinate lists and force the short-arity property on the whole
+centralizer by coding a relation with just one pair omitted.
+
+\subsection{Five boxes}
+Let $D_{\laa}=\Z/m$ and $D_{\raa}=\Z/n$. Each side $s$ has an alphabet
+$X_s=D_s\sqcup\{\bot,\sg\}$. The data zero $0_s$ is distinct from
+bottom $\bot$ and the signal $\sg$. Define $f:X_{\laa}\times X_{\raa}
+\to X_{\laa}$ by $f(\sg,\sg)=\sg$ and $f(x,y)=\bot$ otherwise.
+Delete the row $(0_{\laa},0_{\raa},\bot)$ from its graph. The remaining
+relation $\miss$ is the union of the five products
+$B_{\laa}(w)\times B_{\raa}(w)\times\{t(w)\}$ below.
+\begin{center}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{cccc}
+\toprule
+$w$ & $B_{\laa}(w)$ & $B_{\raa}(w)$ & $t(w)$\\
+\midrule
+$Z$ & $\{\bot,\sg\}$ & $\{\bot\}$ & $\bot$\\
+$Y$ & $\{\bot\}$ & $\{\bot,\sg\}$ & $\bot$\\
+$T$ & $\{\sg\}$ & $\{\sg\}$ & $\sg$\\
+$P$ & $D_{\laa}$ & $X_{\raa}\setminus\{0_{\raa}\}$ & $\bot$\\
+$Q$ & $X_{\laa}\setminus\{0_{\laa}\}$ & $D_{\raa}$ & $\bot$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Indeed the last two products cover exactly the permitted pairs having
+a data entry. The first three deal with pairs of letters outside the data alphabet.
+
+Let $W$ be the set of five labels. Use the two incidence sets
+\[
+ E_s=\{(w,x):w\in W,\ x\in B_s(w)\}.
+\]
+Identify their copies of $(Z,\bot)$ in a common point $o$. Everything
+else stays disjoint. This uses $(2m+5)+(2n+5)-1$ points. Add arbitrary
+extra points to obtain $K$. Let $i_s$ be inclusion and $r_s$ retraction
+onto $E_s$ sending the rest to $o$. Write $V_s$ and $\lambda_s$ for the value
+and label of $r_s$ respectively, so $r_s a=(\lambda_sa,V_s a)$.
+
+\subsection{The unary maps}
+Reuse incidences to name both values and labels. Embed $X_{\laa}$ by
+$j_{\laa}$, pairing data with $P$ and the other letters with $Z$.
+Similarly $j_{\raa}$ uses $Q$ for data and $Y$ otherwise. Thus
+$V_sj_s$ is the identity. In particular $j_{\raa}(\bot)=(Y,\bot)\ne o$.
+Name a label $w$ by $\gamma(w)\in E_{\laa}$ with that label and value
+$\bot,\bot,\sg,0_{\laa},\bot$, respectively, in table order.
+
+Write $\sigma_d$ for translation by $d$ on data, fixing both other
+letters. Include the following total unary maps in $G$, for both sides
+and all $d\in D_s$, including zero.
+\begin{equation}\label{maps}
+ i_s r_s,\qquad j_s\sigma_d V_s,\qquad \gamma \lambda_s,\qquad j_{\laa}t \lambda_{\laa}.
+\end{equation}
+The last map occurs just once. The binary test is
+$g(a,b)=j_{\laa}f(V_{\laa}a,V_{\raa}b)$.
+
+\newpage
+\subsection{Why every shorter operation passes}
+Let $h\in G^*$ have arity $l$. Apply unary maps to lists entrywise.
+Put $h_s(x)=V_sh(j_s x)$. Commutation with the zero translation gives
+\[
+ h(j_s x)=j_sh_s(x),\qquad V_s h(a)=h_s(V_s a).
+\]
+The remaining translations therefore commute with $h_s$.
+
+Consider lists $x,y$ of letters whose rows avoid $(0_{\laa},0_{\raa})$.
+Choose a box $w_i$ for each row. Apply $h$ to the lists of left and right
+incidences, obtaining points $a,b$. Their labels agree, since applying
+$\gamma \lambda_{\laa}$ to $a$ and $\gamma \lambda_{\raa}$ to $b$ gives $h(\gamma w)$ in both cases
+and $\gamma$ is injective. The two values are $h_{\laa}(x),h_{\raa}(y)$.
+Applying the last map of \eqref{maps} to $a$ now gives
+\[
+ j_{\laa}h_{\laa}(f(x,y))=j_{\laa}t(\lambda_{\laa}a)
+ =j_{\laa}f(h_{\laa}(x),h_{\raa}(y)).
+\]
+For $l<mn$ some data pair is missing. Translate independently to move
+that pair to the two zeros. Since $f$ is invariant under these
+translations, the same equality holds for every list. Taking values of
+arbitrary $K$-lists proves $h\perp g$.
+
+\subsection{Why the whole grid fails}
+Index $mn$ inputs by $z\in D_{\laa}\times D_{\raa}$. Call a list on
+side $s$ active if $x(z)=z_s+d$ throughout for some $d\in D_s$.
+Set $H_s(x)=\sg$ for active lists and $\bot$ otherwise. For a label
+list $w$ let $C(w)$ mean that one can choose an active left list from
+the indicated boxes. Set
+\[
+ H_W(w)=
+ \begin{cases}
+ Z &\text{if $Z$ occurs or $C(w)$ holds},\\
+ Y &\text{otherwise}.
+ \end{cases}
+\]
+On each incidence set combine labels and values by $(H_W,H_s)$.
+If $Z$ occurs both sides are inactive. If $C(w)$ holds, no right choice
+can be active, since at $(-d_{\laa},-d_{\raa})$ both data would be zero.
+Otherwise the left side is inactive. Thus the output is an incidence,
+and any base entry forces the base. Define $H$ by these operations on
+lists in one side and by $o$ elsewhere. They agree on the all-base list.
+A point outside a side retracts to its base, so $H$ commutes with both
+retractions.
+
+The labels of $j_{\laa}$-lists are $P,Z$. All $P$ allows an active
+left choice, so the output label is always $Z$. The labels on the right
+are $Q,Y$, both excluding the left zero, so the output label is $Y$.
+Thus $H(j_s x)=j_sH_s(x)$. On $\gamma$-lists the only data value available
+is zero, precluding activity. Both output labels have code value $\bot$,
+so $H(\gamma w)=\gamma H_W(w)$. Finally $H_{\laa}(tw)=\bot=tH_W(w)$ and shifts
+preserve activity. These identities give every commutation in \eqref{maps}.
+
+On the lists $j_s(z_s)$ both sides give signals. Every row test gives
+$j_{\laa}(\bot)$, and the constant list combines to $j_{\laa}(\bot)$.
+This proves Theorem~\ref{finite}.\hfill$\square$
+
+\paragraph{Reading the example.}
+For $m=n=6$, order the grid lexicographically. The left data list is
+six zeros, then six ones, and so on through five. The right data list
+is six repetitions of $(0,1,2,3,4,5)$. Both lists are active with shift
+zero. Deleting any one row changes the answer to the arity question,
+even if we allow an arbitrary operation commuting with all 17 unary maps.
+
+
+\newpage
+\section{The scale of the failure}
+For $k\ge17$, put $a=\lfloor(k-9)/2\rfloor$ and split $a=m+n$ as
+evenly as possible. Theorem~\ref{finite} yields
+$\cen(k)\ge\lfloor a^2/4\rfloor$. For $a=12$ this gives $36>34$,
+and thereafter the bound grows by at least six per step while
+$k\le 2a+10$. Thus $\cen(k)>k$ for every $k\ge33$. We make no
+minimality claim for 33. For a binary test the quadratic order is sharp,
+as the next proposition shows. Allowing more columns changes the order.
+
+\begin{theorem}\label{growth}
+With natural logarithms, as $k\to\infty$,
+\[
+ k\log k-k\log\log k-O(k)\ \le\ \log\cen(k)\ \le\ k\log k.
+\]
+The lower bound already holds for centralizers of unary families.
+\end{theorem}
+
+Burris and Willard \cite[p.~429]{bw} announced the bound $k^k$.
+Here is an argument giving that bound for $k\ge4$, with a refinement
+in terms of the size of the image of the first failing operation.
+
+\begin{proposition}\label{forest}
+Let $F$ be any clone on $k\ge2$ points, and let $g$ have arity $r$.
+Suppose $h\in F$ has least arity $s$ among the members failing to commute
+with $g$. If $d=|\im h|$, then
+\[
+ s\le k^r,\qquad
+ s\le\max\{2k^3-2k^2+k,\ k^d\}.
+\]
+\end{proposition}
+
+\begin{proof}
+Every matrix with a repeated row satisfies \eqref{matrix}, since we
+can identify the corresponding arguments of $h$ in the clone.
+This proves $s\le k^r$.
+
+Suppose $s>2k^3-2k^2+k$. Change one column of a matrix from $x$ to $y$
+with $h(x)=h(y)$. Let $u,v$ be the columns of row results before and
+after. We claim $h(u)=h(v)$. Group positions $i$ by $(x_i,y_i)$.
+Within a group draw the edges $(u_i,v_i)$ between two copies of $K$,
+and retain a row for each edge of a spanning forest. A group of unequal
+inputs costs at most $2k-1$ rows. Equal inputs give only matching edges,
+at most $k$. In total we retain at most
+$k(k-1)(2k-1)+k^2<s$ rows.
+
+In its own forest each position has a path from the left $u_i$ to the
+right $v_i$. All lengths are odd. Pad by backtracking to a common length.
+At each step copy into position $i$ the retained row for the traversed
+edge, in both its original and changed versions. The two new matrices
+have repeated rows. The changed columns are still $x,y$, and all other
+columns agree across the two matrices. Thus \eqref{matrix} gives equal
+$h$-values on the two columns of row results. Read this equality in
+reverse on even steps. Chaining gives the claim.
+
+Now replace all columns having a common $h$-value by one representative.
+Both sides of \eqref{matrix} are unchanged. At most $d$ distinct
+columns remain. If $s>k^d$ a row repeats, excluding failure.
+\end{proof}
+
+For $k\ge4$ both terms in the maximum are at most $k^k$. Applying the
+proposition to any $g\notin F^*$ proves the upper estimate.
+
+\newpage
+\section{Many coordinates and a tree of witnesses}
+We now prove the lower estimate in Theorem~\ref{growth}. For $m,r\ge2$
+we seek first failure at $m^r$ on little more than $r$ points when $m$
+is of order $r/\log r$. The main cost is enforcing one missing row.
+
+\paragraph{Implementing several sets.}
+Use pointed sets, called sorts, meeting just at a common base $o$.
+For each sort include its retraction, sending everything outside to $o$.
+For any specified map between sorts include the map preceded by its
+source retraction. These are unary operations on one set of size
+$1+\sum_S(|S|-1)$, with extra unused points allowed.
+
+A commuting operation restricts to each sort and respects the maps
+by the retractions. Conversely, operations of one arity on the sorts
+that respect the maps and absorb a base entry extend to the union.
+Use the given operation on each pure list and the base elsewhere.
+This commutes with the retractions, hence with all specified maps.
+A relation containing the base tuple can be required by using its
+tuples as a sort with all projections. Preservation gives the converse
+extension to this sort by applying the operations coordinatewise.
+
+\paragraph{The intended relation.}
+Take $D=\Z/m$, $P=D^r$, $X=D\sqcup\{\alpha_1,\ldots,\alpha_r,o\}$,
+and $T=\{o,1_T\}$. Specify the cyclic shift on $X$, fixing all nondatum
+letters. Let $g$ return $1_T$ on $(\alpha_1,\ldots,\alpha_r)$ and $o$
+everywhere else on the carrier. Require the relation
+\begin{equation}\label{grid}
+ \miss=\operatorname{graph}(g|_{X^r})\setminus\{(0_D,\ldots,0_D,o)\}.
+\end{equation}
+Preservation of this relation ensures commutation for arities below
+$m^r$ by independently translating any missing data row to zero, as
+in Section~2. The test factors through the $X$ retractions. For failure
+at arity $|P|$, index inputs by $z\in P$ and prescribe
+\begin{equation}\label{active}
+ H_X(v)=
+ \begin{cases}
+ \alpha_i & v(z)=z_i+d\text{ for all }z\text{ and some }d\in D,\\
+ o&\text{otherwise},
+ \end{cases}
+ \qquad H_T\equiv o .
+\end{equation}
+Distinct coordinates cannot agree up to translation. These operations
+commute with the shift and respect \eqref{grid}, since producing all
+the signals in their proper positions requires a row of zeros. They fail
+\eqref{matrix} on the whole grid. It remains to enforce \eqref{grid}
+cheaply while retaining \eqref{active}.
+
+\paragraph{Flags.}
+Use a full binary tree with leaves $1,\ldots,r$. A node $J$ represents
+the leaves below it. For $x\in X^r$ a flag at $J$ can certify one or both of the following claims. A zero bit makes no claim.
+\[
+ p_J:\ \exists i\in J,\ x_i\ne\alpha_i,\qquad
+ q_J:\ \exists i\in J,\ x_i\ne0_D.
+\]
+Use ordinary flags $Z_J,U_J$ with bits $(1,0),(1,1)$ and high flags
+$A,B$ with bits $(0,1),(1,1)$. A leaf has an additional ordinary
+flag $V$ with bits $(1,1)$. The base is $B$.
+
+The two claims serve different purposes. The first certifies a negative
+answer to the test. The second rules out the deleted row, even when
+the answer is negative. The distinction between ordinary and high flags
+will let us combine lists of certificates without retaining the data.
+
+
+\newpage
+\subsection{Local relations}
+Use, provisionally, separate flag sorts at the nodes and a sort
+$Y_i=D_i\sqcup\{\eta,o\}$ at each leaf. A unary map $\pi_i:X\to Y_i$
+takes data to their copies, $\alpha_i$ to $\eta$, and all else to $o$.
+Put $y_i=\pi_i(x_i)$ and write $t$ for the $T$-coordinate.
+
+\begin{enumerate}
+\item The allowed pairs of $y_i$ and its flag are
+\begin{equation}\label{leaf}
+ (0_i,Z_i),\quad (1_i,U_i),\quad (d_i,V)\ (d\notin\{0,1\}),\quad
+ (\eta,A),\quad (o,A),\quad (o,B).
+\end{equation}
+In addition require $t=1_T\Rightarrow y_i=\eta$.
+\item At an internal node $J$ with children $L,M$, require
+\begin{equation}\label{internal}
+ p_J\le p_L\lor p_M,\qquad q_J\le q_L\lor q_M .
+\end{equation}
+A high parent must have at least one high child.
+\item At the root require $q=1$ and, when $t=o$, also $p=1$.
+\end{enumerate}
+
+All these relations contain the base tuple. Their conjunction with the
+maps, after forgetting witnesses, defines \eqref{grid}. Indeed the
+claims are sound by induction. The root excludes the omitted row and
+justifies each negative answer. Every positive answer forces all the
+signals. Conversely, for an allowed row give each node the actual two
+truth values, using a high flag just when its subtree contains a letter
+outside the data alphabet. An all-data subtree has $p=1$, and any other subtree has $q=1$.
+At a leaf distinguish the three kinds of data as in \eqref{leaf}.
+These choices meet all conditions.
+
+\subsection{Combining witnesses}
+On $Y_i$ return $\eta$ just on copies of the translated $i$th coordinate
+in \eqref{active}, and $o$ otherwise. This respects $\pi_i$. For a list
+$u$ of flags at node $J$ put
+\[
+ Q(u)=\{z\in P:q(u(z))=1\},\qquad
+ \operatorname{full}_J(u)\ \Longleftrightarrow\ \pr_J Q(u)=D^J .
+\]
+Use the following rules in order. Every result is high.
+\begin{enumerate}
+\item If a high flag occurs, return $B$.
+\item At a leaf, if either $Z_i$ or $U_i$ is absent, return $B$ except
+on an all-$Z_i$ list, where the result is $A$.
+\item Otherwise return $B$ for a full projection and $A$ for an
+incomplete projection.
+\end{enumerate}
+In particular a full projection always gives $B$. The second rule
+allows us to share the flag alphabet in the next section.
+
+\begin{lemma}\label{lift}
+These operations and \eqref{active} preserve all local relations and
+absorb the base on every sort.
+\end{lemma}
+
+\newpage
+\begin{proof}
+At a leaf, an output $\eta$ requires a translated coordinate list.
+All data occur, so both $Z_i$ and $U_i$ occur and no high flag occurs.
+Every entry with $z_i=-d$ has flag $Z_i$. Hence the projection misses
+$-d$ and the output is $A$. For an output $o$ either high flag works.
+The implication from $t=1_T$ is preserved since $H_T$ is constant $o$.
+
+At an internal node every output flag is high, settling the $q$ and
+high-flag conditions. For the $p$ inequality suppose the parent returns
+$B$. If a high entry occurred there, a child had a high entry and returns
+$B$. Otherwise the parent's $Q$ projects onto $D^J$. Its cells lie in the
+union of the children's $Q$ sets. If both child projections were incomplete,
+one missing assignment from each would combine into an assignment on
+$J$ missed by the parent. Thus some child has full projection and returns
+$B$. At the root all rows have $q=1$, so the result is $B$ as required.
+Base absorption follows from the first rule and the data tests.
+\end{proof}
+
+\section{Sharing witnesses without identifying the rules}
+The uncompressed tree uses order $rm$ states, including separate copies
+of the data. To save states we share sets across leaves and nodes. There
+are two difficulties. A mixed list need not satisfy the local relation of
+any node, and different nodes can require different answers to the same
+list. We address these separately.
+
+\begin{lemma}[Simultaneous equalizers]\label{equal}
+Suppose a pointed set $E$ has an operation $H$ absorbing its base.
+Let $L_i\subseteq E$ be pointed subsets preserved by $H$, with all
+$L_i\cap\im H$ equal. One further sort of size at most $2|E|$ and unary
+maps force commuting operations to preserve all $L_i$, while extending
+$H$ with base absorption.
+\end{lemma}
+\begin{proof}
+Take two copies of $E$ identified precisely on the common intersection
+$C=L_i\cap\im H$. This contains the base. Write $a$ for the first
+inclusion and $b_i$ for the map using the first copy on $L_i$ and the
+second elsewhere. All maps are injective by forgetting the copy. The
+equalizer of $a,b_i$ is exactly $L_i$ and is therefore preserved.
+
+Transport $H$ to each image. If a list lies in the images of $a,b_i$,
+its underlying entries lie in $L_i$, so its result lies there too.
+If it lies in the images of $b_i,b_j$, the two maps agree on every
+possible output of $H$ by the common-intersection hypothesis. Elsewhere
+use the base. The unique preimage of the base under each map is the
+base, giving absorption.
+\end{proof}
+
+For relations of one shape on shared sorts, make $E$ their union
+enlarged by all tuples of possible output letters. Use the coordinate
+projections. The coordinatewise operation is now defined even on mixed
+lists. When the relations agree on these output tuples, the lemma
+imposes each relation individually, at a total cost of at most $3|E|$.
+Indeed a list in one relation lifts to $E$, stays in that equalizer,
+and projects to a tuple still in the relation.
+
+\newpage
+\subsection{Two partial names for a node}
+Choose the tree by dividing each group of leaves as evenly as possible.
+Its height is at most $b=\lceil\log_2 r\rceil$. Give nodes binary
+addresses by left and right steps. Pad at the right with zeros to length
+$b$ and keep the depth separately. A node has one of four colours,
+specified by depth parity and whether it is a left or right child.
+Use the left convention for the root. At a split the three colours differ.
+
+Partition the $b$ positions as evenly as possible into sixteen parts
+indexed by $\epsilon\in\{0,1\}^4$, allowing empty parts. At a node $J$
+of colour $j$ give $Z_J$ a name consisting of its kind, depth, colour,
+and just the bits in parts with $\epsilon_j=0$. Give $U_J$ the
+corresponding name with $\epsilon_j=1$. The two together determine the
+node. Use a single $V$ for all leaves and common $A,B$. Denote the
+resulting flag alphabet by $U$.
+
+There are $O(\sqrt r\log(2r))$ names, since each retains at most
+$b/2+O(1)$ bits. More importantly, the number of distinct triples of
+flags on a parent and its two children is
+\begin{equation}\label{names}
+ O\bigl(r^{7/8}\log(2r)\bigr).
+\end{equation}
+Fix depth, colours, and letter kinds. Each entry reads at most one
+half of the address in a different partition. At least two parts are
+missed by all three, by taking the three specified bits of $\epsilon$
+opposite to the read halves and leaving its fourth bit free. If an entry
+has no name, choosing either half only enlarges the bound. Child
+addresses differ from the padded parent address only in the next fixed
+bit. Thus at most $7b/8+O(1)$ variable bits appear. There are a bounded
+number of patterns per depth, proving \eqref{names}.
+
+The operation on $U$ uses a node's rule whenever the list belongs to
+its alphabet. If both named letters occur they identify that node.
+With a high flag the result is always $B$. On a list without a high
+flag that has at most one kind of name, all $Z$ gives $A$, all $U$ gives
+$B$, and any occurrence of $V$ gives $B$ by the leaf convention.
+Thus the rules agree on overlaps. Use $B$ on lists belonging to no node.
+Base absorption persists.
+
+\subsection{Sharing the data}
+Use a single sort $Y$ containing a copy $D_i$ of the data for each leaf,
+as well as common $\eta,o$. Code $0_i$ by the first name of leaf $i$
+and $1_i$ by the second, in the data alphabet. All other data letters
+are common. Each $D_i$ has size $m$, and the sets are distinct since the
+two names determine the leaf. We have
+$|Y|=m+O(\sqrt r\log(2r))$.
+
+Return $\eta$ on any coded translated coordinate list belonging to
+its own leaf, and $o$ elsewhere. Each accepting list has support exactly
+$D_i$, so it cannot belong to a different $Y_j$. This proves consistency
+of the operation and commutation with every $\pi_i$.
+Use one relation on $T\times Y$ requiring $t=1_T$ to imply $y=\eta$.
+Use one relation on $T\times U$ for the root with its flags restricted
+to the root alphabet. Both use their own tuple sorts.
+
+\newpage
+\subsection{Counting the states}
+The union of the leaf relations \eqref{leaf} in $Y\times U$ has size
+$m+O(\sqrt r\log(2r))$. The marked data letters pair only with their
+corresponding names, and each ordinary remaining data letter pairs with
+$V$. Adjoin $\{\eta,o\}\times\{A,B\}$. All leaf relations agree on those
+four pairs, admitting exactly the last three pairs of \eqref{leaf}.
+They are preserved on their own lists by Lemma~\ref{lift}.
+Lemma~\ref{equal} therefore enforces each one.
+
+Likewise in $U^3$ take the union of the internal relations and adjoin
+all eight triples of high flags. The allowed high triples are the same
+at every split by \eqref{internal}. Lemmas~\ref{lift} and \ref{equal}
+apply again. A mixed list may give the forbidden triple $(B,A,A)$
+without permitting it at any particular split. The total cost here
+is $O(r^{7/8}\log(2r))$ by \eqref{names}.
+
+\begin{proposition}\label{packed}
+There is an absolute $C$ such that for $r,m\ge2$ and
+\[
+ k\ge r+6m+C r^{7/8}\log(2r)
+\]
+there are a unary family on $k$ points and an $r$-ary test, constant
+except on one tuple, whose first failure in the full centralizer occurs
+at arity $m^r$.
+\end{proposition}
+\begin{proof}
+Count $r+m+1$ for $X$, two for $T$, and $m$ plus the stated error
+for $Y$. The flag set fits in the error. The relation on $T\times Y$
+uses $|Y|+1$ points, and the root costs a bounded number. The leaf
+relations with their equalizers use at most $3m$ plus the error.
+The internal tests fit in the error. We may add spare points.
+
+Any commuting operation preserves the local relations separately and
+hence \eqref{grid}, by combining the witnesses. Conversely the operations
+of \eqref{active} extend through every tuple sort and equalizer with
+base absorption. They extend to the whole carrier as in Section~4.
+Their failure on the grid proves equality.
+\end{proof}
+
+\begin{proof}[Conclusion of Theorem~\ref{growth}]
+Take $m=\lfloor k/\log k\rfloor$ and $r=k-7m$ for large $k$.
+The error in Proposition~\ref{packed} is $o(m)$, so
+$\log\cen(k)\ge r\log m=k\log k-k\log\log k-O(k)$.
+Proposition~\ref{forest} gives the other inequality.
+\end{proof}
+
+\paragraph{Formal scope.}
+The Lean library proves the case $m=n=6$, $k=33$ of
+Theorem~\ref{finite}. It contains the matrix statement, the pp
+nondefinability statement, and the two distinct clones. It also
+checks a separate construction on 135 points with first failure at
+144. The parameterized and asymptotic arguments above are written proofs.
+
+\begin{thebibliography}{9}
+\small
+\bibitem{beh} M. Behrisch,
+\href{https://arxiv.org/abs/2011.09027v1}{A note on the Burris--Willard conjecture},
+arXiv:2011.09027v1 (2020).
+\bibitem{bw} S. Burris and R. Willard,
+\href{https://doi.org/10.1090/S0002-9939-1987-0908642-5}{Finitely many primitive positive clones},
+\emph{Proc. Amer. Math. Soc.} \textbf{101} (1987), 427--430.
+\bibitem{snow} J. W. Snow,
+\href{https://doi.org/10.1007/s000120050179}{Generating primitive positive clones},
+\emph{Algebra Universalis} \textbf{44} (2000), 169--185.
+\end{thebibliography}
+\end{document}

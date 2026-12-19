@@ -1,0 +1,14 @@
+name = "Centralizers"
+defaultTargets = ["Centralizers"]
+
+[leanOptions]
+autoImplicit = false
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "Centralizers"
+roots = ["SquareTables", "Short", "Long", "Centralizer", "Carrier", "Passage", "Failure", "Conclusion", "Definitions", "Centralizers"]

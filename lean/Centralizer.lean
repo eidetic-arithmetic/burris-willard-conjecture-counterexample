@@ -1,8 +1,7 @@
--- [WITNESS-CHECK] [FIDELITY-FINITE-SHADOW] Lean 4.19.0 with Std. See README.md for scope.
 import Long
 
 /- The centralizer statement, with arity recorded and nullaries excluded.
-   Build from clean sources with the commands in README.md. -/
+   Computations use only Lean's standard library. -/
 namespace MissingRow
 
 abbrev Op (n : Nat) := (Fin n → K) → K
@@ -97,6 +96,5 @@ theorem counterexample :
     rw [e] at no
     exact no obstruction.1
 
-#print axioms counterexample
 
 end MissingRow

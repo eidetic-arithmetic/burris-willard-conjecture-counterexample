@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "Please cite the paper when using these results or the accompanying software."
+type: software
+title: "A counterexample to the Burris–Willard conjecture"
+authors:
+  - family-names: Gray
+    given-names: Jason
+preferred-citation:
+  type: manuscript
+  title: "A counterexample to the Burris–Willard conjecture"
+  authors:
+    - family-names: Gray
+      given-names: Jason
+  year: 2026

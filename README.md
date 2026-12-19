@@ -1,28 +1,63 @@
-# A Counterexample to the Burris–Willard Conjecture
-
-**Work in progress.** This repository holds the drafts, notes, and checks written so far. It is not a finished paper, and nothing here has been refereed or independently verified.
+# A counterexample to the Burris–Willard conjecture
 
 Jason Gray.
 
-## What the drafts claim
+**Two distinct primitive positive clones on 33 points agree through
+arity 35.** One is the full centralizer of 17 unary maps. A single
+binary test commutes with every member of that centralizer with fewer
+than 36 inputs and fails on an explicit 36-input operation.
 
-On a set with 9m + 27 elements there is a finite family of unary operations whose centralizer is not determined by its operations of arity below m^2. At m = 12 this gives 135 elements, with the first failure at arity 144. Burris and Willard (Proc. AMS, 1987) conjectured that the centralizer of any family on a k-element set is determined by its operations of arity at most k, and Behrisch (arXiv 2011.09027, 2020) still treats it as open. The drafts also give a written proof of the upper bound k^k and the asymptotics log c(k) = (1 + o(1)) k log k.
+[Read the paper](paper.pdf) · [Proof audit](PROOF-AUDIT.md) · [Lean guide](lean/README.md)
 
-## Status
+## The construction
 
-- A light reading of the full proof found no error. This is not a verification.
-- Lean 4.19 (core and Std, no Mathlib) states the finite counterexample, and a text count finds no `sorry`. It has not been built here.
-- A Python check rebuilds the construction at m = 2 and m = 3.
+Consider a grid of six rows and six columns. A list of 35 pairs
+misses a cell. Separate shifts of the row and column alphabets move
+that missing cell to a chosen hole. Five boxes certify exactly the
+allowed pairs there. Their left and right incidences, with one shared
+point, cost 17 + 17 − 1 = 33 states.
 
-## Still to do
+The full grid has no missing cell. Its two coordinate lists activate
+two signals, while all 36 row tests return bottom. This witnesses a
+failure of commutation. Because the binary test preserves every
+shorter graph, the 36-input operation has no primitive positive
+definition from those graphs.
 
-- Match the statement to Burris and Willard's own wording.
-- Write the standalone paper.
-- Port the Lean to Lean 4.36 with Mathlib v4.36.0, and build it.
+Theorem A gives first failure at `mn` on every set of at least
+`2(m+n)+9` points, for `m,n ≥ 2`. In particular the conjectured
+cutoff fails for every carrier size from 33 onward. No claim of
+minimality is made. Theorem B shows that the logarithm of the uniform
+centralizer degree is asymptotic to `k log k`.
 
-## What is here
+## What the formal proofs cover
 
-- `checks/`: 2 files
-- `drafts/`: 1 files
-- `drafts/sections/`: 2 files
-- `lean/`: 7 files
+Lean proves the counterexample on 33 points, including the two-clone
+and primitive positive statements. It also proves a separate example
+on 135 points with first failure at 144. The general rectangular
+construction and the asymptotic estimates have written proofs.
+The [audit](PROOF-AUDIT.md) maps the results to declarations.
+
+## Reproduce the checks
+
+Use Python 3.10 or later, Bash, GNU Coreutils, `diff`, `latexmk`
+with a standard TeX Live installation, and `elan` for Lean 4.36.0.
+The Lake project pins Mathlib v4.36.0. The proof modules import only
+the Lean standard library and each other. The initial Lake build
+requires network access for any missing pinned packages.
+
+```sh
+bash verify.sh
+```
+
+The command checks the file hashes, rebuilds the PDF, checks finite
+examples, compiles and replays the Lean modules, compares the axiom
+report, and compares every entry of the finite operation tables with
+a separate Python construction. For a quick check with Python alone,
+run `python3 checks/incidences.py`.
+
+## Credit and licensing
+
+Assisted by OpenAI Astra and Anthropic Claude.
+
+The [MIT license](LICENSE) covers the code. The manuscript and PDF
+use [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).

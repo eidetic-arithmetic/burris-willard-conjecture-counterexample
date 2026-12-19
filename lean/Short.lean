@@ -1,4 +1,3 @@
--- [WITNESS-CHECK] [FIDELITY-FINITE-SHADOW] Lean 4.19.0 with Std. See README.md for scope.
 import SquareTables
 
 /- Every operation in the centralizer with fewer than 144 inputs
@@ -111,7 +110,10 @@ theorem sorted_pass (ch : Central h) (hn : n < 144) (x y : Fin n → X) :
     fun j bad => miss j ⟨(shift_hole _ _).mp bad.1, (shift_hole _ _).mp bad.2⟩
   have fix := avoids ch (fun i => shift (neg d) (x i)) (fun i => shift (neg e) (y i)) empty
   rw [transfer ch (Rule.rotate (neg d)) x, transfer ch (Rule.rotate (neg e)) y] at fix
-  simpa only [shift_test] using fix
+  have rows : (fun j => test (shift (neg d) (x j)) (shift (neg e) (y j))) =
+      (fun j => test (x j) (y j)) := funext fun j => shift_test _ _ _ _
+  exact (congrArg (combine h answer) rows.symm).trans
+    (fix.trans (shift_test (neg d) (neg e) (combine h data x) (combine h data y)))
 
 theorem all_short (hn : n < 144) (ch : Central h) : Pass h := by
   intro a b
